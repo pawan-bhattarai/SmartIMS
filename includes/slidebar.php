@@ -19,7 +19,7 @@
 
         <!-- Dashboard -->
         <li>
-            <a href="../dashboard/dashboard.php" class="active">
+            <a href="../dashboard/dashboard.php">
                 <i class="fa-solid fa-gauge-high"></i>
                 <span>Dashboard</span>
             </a>

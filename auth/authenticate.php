@@ -49,7 +49,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ------------------------------------------------
         */
 
-        if ($password == $user["password"]) {
+       $storedPassword = $user["password"];
+$isHashed = password_get_info($storedPassword)["algo"] !== null;
+
+$passwordMatches = $isHashed
+    ? password_verify($password, $storedPassword)
+    : hash_equals($storedPassword, $password);
+
+if ($passwordMatches) {
 
             // Store user information in session
             $_SESSION["user_id"] = $user["user_id"];

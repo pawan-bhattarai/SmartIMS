@@ -26,7 +26,7 @@ INSERT INTO users
 VALUES
 ('Pawan Bhattarai','pawan','pawan@example.com','admin123','Admin');
 
-/* part 2
+
 
 CATEGORIES TABLE
 */
@@ -48,7 +48,7 @@ VALUES
 ('Bakery','Bread and bakery products'),
 ('Household','Cleaning and household items');
 
-/* part 3
+/* 
  SUPPLIERS TABLE
 */
 
