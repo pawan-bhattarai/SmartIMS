@@ -1,25 +1,22 @@
+
 <?php
 
-// =========================================================
 // SmartIMS Dashboard
-// =========================================================
 
 // Start session
 session_start();
 
-// Protect dashboard from unauthorised users
+// Check user login
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
 
-// =========================================================
-// DASHBOARD STATISTICS
-// =========================================================
+// Dashboard statistics
 
 // Total products
 $productQuery = $conn->query(
@@ -76,37 +73,29 @@ $todayPurchaseQuery = $conn->query(
 $todayPurchases = $todayPurchaseQuery->fetch_assoc()["total"];
 
 
-// =========================================================
-// COMMON HEADER
-// =========================================================
-
+// Load common header
 require_once "../../includes/header.php";
 
-
-// Sidebar
+// Load sidebar
 require_once '../../includes/slidebar.php';
 
 ?>
 
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
+<!-- Main content -->
 
 <div class="main-content">
 
     <?php
-    // Top Navbar
+    // Load navbar
     require_once "../../includes/navbar.php";
     ?>
 
 
-    <!-- Page Content -->
+    <!-- Page content -->
     <main class="page-content">
 
 
-        <!-- =================================================
-             PAGE TITLE
-        ================================================== -->
+        <!-- Page title -->
 
         <div class="page-title">
 
@@ -125,14 +114,12 @@ require_once '../../includes/slidebar.php';
         </div>
 
 
-        <!-- =================================================
-             STATISTICS CARDS
-        ================================================== -->
+        <!-- Statistics cards -->
 
         <div class="row g-4">
 
 
-            <!-- Total Products -->
+            <!-- Total products -->
 
             <div class="col-xl-2 col-md-4 col-sm-6">
 
@@ -219,7 +206,7 @@ require_once '../../includes/slidebar.php';
             </div>
 
 
-            <!-- Today's Sales -->
+            <!-- Today's sales -->
 
             <div class="col-xl-2 col-md-4 col-sm-6">
 
@@ -249,7 +236,7 @@ require_once '../../includes/slidebar.php';
             </div>
 
 
-            <!-- Today's Purchases -->
+            <!-- Today's purchases -->
 
             <div class="col-xl-2 col-md-4 col-sm-6">
 
@@ -278,7 +265,7 @@ require_once '../../includes/slidebar.php';
             </div>
 
 
-            <!-- Low Stock -->
+            <!-- Low stock -->
 
             <div class="col-xl-2 col-md-4 col-sm-6">
 
@@ -309,14 +296,12 @@ require_once '../../includes/slidebar.php';
         </div>
 
 
-        <!-- =================================================
-             CHART + LOW STOCK
-        ================================================== -->
+        <!-- Sales chart and low stock -->
 
         <div class="row g-4 mt-1">
 
 
-            <!-- Daily Sales Chart -->
+            <!-- Daily sales chart -->
 
             <div class="col-lg-8">
 
@@ -353,7 +338,7 @@ require_once '../../includes/slidebar.php';
             </div>
 
 
-            <!-- Low Stock Products -->
+            <!-- Low stock products -->
 
             <div class="col-lg-4">
 
@@ -466,9 +451,7 @@ require_once '../../includes/slidebar.php';
         </div>
 
 
-        <!-- =================================================
-             RECENT SALES
-        ================================================== -->
+        <!-- Recent sales -->
 
         <div class="row g-4 mt-1">
 
@@ -670,22 +653,16 @@ require_once '../../includes/slidebar.php';
 </div>
 
 
-<!-- =========================================================
-     CHART.JS
-========================================================= -->
+<!-- Chart.js -->
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 
 <?php
 
-// =========================================================
-// GET LAST 7 DAYS SALES
-// =========================================================
+// Get last 7 days sales
 
-// =========================================================
-// GET LAST 7 DAYS SALES
-// =========================================================
+// Get last 7 days sales
 
 $chartLabels = [];
 $chartData = [];
@@ -727,9 +704,7 @@ for ($i = 6; $i >= 0; $i--) {
 $chartLabels = [];
 $chartData = [];
 
-// =========================================================
-// DAILY SALES CHART
-// =========================================================
+// Daily sales chart
 
 $chartQuery = $conn->query("
     SELECT

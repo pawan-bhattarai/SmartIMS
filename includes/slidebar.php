@@ -1,6 +1,4 @@
-<!-- =========================================================
-     SmartIMS Sidebar
-     ========================================================= -->
+<!-- SmartIMS Sidebar -->
 
 <aside class="sidebar">
 
@@ -14,7 +12,7 @@
     </div>
 
 
-    <!-- Main Navigation -->
+    <!-- Navigation menu -->
     <ul class="sidebar-menu">
 
         <!-- Dashboard -->

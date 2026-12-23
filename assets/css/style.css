@@ -1,14 +1,10 @@
-/* 
-   SMART IMS
-   Login Page Styles
-   Author : Pawan Bhattarai
-   Description : Styles for Login Page
- */
 
-/* Google Font */
+/* SmartIMS Login Page Styles */
+
+/* Google font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* Remove default spacing */
+/* Global styles */
 *{
     margin:0;
     padding:0;
@@ -16,13 +12,9 @@
     font-family:'Poppins',sans-serif;
 }
 
-/*
-   Body
-*/
-
+/* Body styles */
 body{
 
-    /* Clean white background */
     background:#f8fafc;
 
     display:flex;
@@ -32,27 +24,20 @@ body{
 
 }
 
-/* 
-   Login Card
- */
-
+/* Login card */
 .card{
     max-width:720px;
     margin:auto;
 }
 
-/* Shadow effect */
-
+/* Card shadow */
 .shadow-lg{
 
     box-shadow:0 15px 40px rgba(0,0,0,.25)!important;
 
 }
 
-/* 
-   Left Side
- */
-
+/* Left section */
 .left-side{
 
     background:#0d6efd;
@@ -71,7 +56,7 @@ body{
 
 }
 
-/* Logo */
+/* Logo styles */
 .logo{
 
     width:180px;
@@ -91,8 +76,7 @@ body{
 
 }
 
-/* Project Title */
-
+/* Project title */
 .left-side h2{
 
     font-weight:700;
@@ -101,8 +85,7 @@ body{
 
 }
 
-/* Description */
-
+/* Project description */
 .left-side p{
 
     text-align:center;
@@ -115,18 +98,14 @@ body{
 
 }
 
-/* 
-   Right Side
-*/
-
+/* Right section */
 .login-area{
 
     padding:40px;
 
 }
 
-/* Login Heading */
-
+/* Login heading */
 .login-area h3{
 
     color:#0d6efd;
@@ -135,16 +114,14 @@ body{
 
 }
 
-/* 
-   Input Fields
- */
-
+/* Form labels */
 .form-label{
 
     font-weight:500;
 
 }
 
+/* Input fields */
 .form-control{
 
     height:48px;
@@ -161,16 +138,14 @@ body{
 
 }
 
+/* Input icons */
 .input-group-text{
 
     border-radius:10px 0 0 10px;
 
 }
 
-/* 
-   Login Button
-*/
-
+/* Login button */
 .login-btn{
 
     height:50px;
@@ -185,28 +160,24 @@ body{
 
 }
 
-/* Hover Effect */
-
+/* Button hover effect */
 .login-btn:hover{
 
     transform:translateY(-2px);
 
 }
 
-/* 
-   Responsive
-*/
-
+/* Responsive design */
 @media(max-width:768px){
 
-    /* Hide left panel on mobile */
-
+    /* Hide left section on mobile */
     .left-side{
 
         display:none;
 
     }
 
+    /* Adjust login section padding */
     .login-area{
 
         padding:35px;

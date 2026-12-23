@@ -1,10 +1,9 @@
+
 <?php
 
 session_start();
 
-// =========================================================
-// CHECK LOGIN
-// =========================================================
+// Check user login
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
@@ -12,22 +11,16 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 
-// =========================================================
-// DATABASE CONNECTION
-// =========================================================
+// Connect to database
 
 require_once "../../config/database.php";
 
 
-// =========================================================
-// PROCESS FORM
-// =========================================================
+// Process form
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // -----------------------------------------------------
-    // GET FORM DATA
-    // -----------------------------------------------------
+    // Get form data
 
     $product_name = trim($_POST["product_name"] ?? "");
     $brand = trim($_POST["brand"] ?? "");
@@ -56,9 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $created_by = $_SESSION["user_id"];
 
 
-    // -----------------------------------------------------
-    // BASIC VALIDATION
-    // -----------------------------------------------------
+    // Validate product details
 
     if ($product_name === "") {
         header("Location: add_product.php?error=Product name is required");
@@ -90,9 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // CHECK SKU
-    // -----------------------------------------------------
+    // Check SKU
 
     if ($sku !== "") {
 
@@ -119,9 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // CHECK BARCODE
-    // -----------------------------------------------------
+    // Check barcode
 
     if ($barcode !== "") {
 
@@ -148,9 +135,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // PRODUCT IMAGE UPLOAD
-    // -----------------------------------------------------
+    // Upload product image
 
     $product_image = null;
 
@@ -242,9 +227,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // INSERT PRODUCT
-    // -----------------------------------------------------
+    // Insert product
 
     $sql = "INSERT INTO products (
 
@@ -331,9 +314,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-// =========================================================
-// FETCH CATEGORIES
-// =========================================================
+// Get categories
 
 $category_sql = "
     SELECT category_id, category_name
@@ -345,9 +326,7 @@ $category_sql = "
 $category_result = $conn->query($category_sql);
 
 
-// =========================================================
-// FETCH SUPPLIERS
-// =========================================================
+// Get suppliers
 
 $supplier_sql = "
     SELECT supplier_id, supplier_name
@@ -468,7 +447,7 @@ $error = $_GET["error"] ?? "";
                 enctype="multipart/form-data">
 
 
-                <!-- BASIC INFORMATION -->
+                <!-- Basic information -->
 
                 <div class="mb-4">
 
@@ -547,7 +526,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- CLASSIFICATION -->
+                <!-- Classification -->
 
                 <div class="mb-4 mt-4">
 
@@ -661,7 +640,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- PRICING -->
+                <!-- Pricing -->
 
                 <div class="mb-4 mt-4">
 
@@ -733,7 +712,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- INVENTORY -->
+                <!-- Inventory -->
 
                 <div class="mb-4 mt-4">
 
@@ -801,7 +780,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- OTHER -->
+                <!-- Other information -->
 
                 <div class="mb-4 mt-4">
 

@@ -1,67 +1,68 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
-    <!-- Basic Page Settings -->
+    <!-- Page settings -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Browser Tab Title -->
+    <!-- Page title -->
     <title>SmartIMS | Login</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- External CSS File -->
+    <!-- Custom CSS -->
    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
 
-    <!-- Main Container -->
+    <!-- Main container -->
     <div class="container">
 
-        <!-- Center Login Card -->
+        <!-- Login card layout -->
         <div class="row justify-content-center align-items-center vh-100">
 
        <div class="col-lg-8 col-xl-7">
 
-                <!-- Login Card -->
+                <!-- Login card -->
                 <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
 
                     <div class="row g-0">
 
-                        <!-- ================= LEFT SIDE ================= -->
+                        <!-- Left section -->
                         <div class="col-md-5 left-side">
 
-                            <!-- Company Logo -->
+                            <!-- Company logo -->
                            <img src="../assets/images/logo.png"
                             alt="SmartIMS Logo"
                               class="logo">
                               
-                            <!-- Project Title -->
+                            <!-- Project name -->
                             <h2 class="mt-4 fw-bold">
                                 SmartIMS
                             </h2>
 
-                            <!-- Short Description -->
+                            <!-- Project description -->
                             <p class="mt-3">
                                 Smart Inventory & Sales Management System
                             </p>
 
                         </div>
 
-                        <!-- ================= RIGHT SIDE ================= -->
+                        <!-- Right section -->
                         <div class="col-md-7">
 
                             <div class="login-area">
 
-                                <!-- Login Heading -->
+                                <!-- Login heading -->
                                 <h3 class="text-center mb-4">
                                     Login
                                 </h3>
@@ -69,7 +70,7 @@
                                 <?php
 
 
-                                // Display error message if login fails
+                                // Show login error message
                             if (isset($_GET["error"])) {
                             ?>
 
@@ -83,10 +84,10 @@
                             }
                                 ?>
                                 
-                                <!-- Login Form -->
+                                <!-- Login form -->
                                 <form action="authenticate.php" method="POST">
 
-                                    <!-- Username -->
+                                    <!-- Username field -->
                                     <div class="mb-3">
 
                                         <label class="form-label">
@@ -110,7 +111,7 @@
 
                                     </div>
 
-                                    <!-- Password -->
+                                    <!-- Password field -->
                                     <div class="mb-3">
 
                                         <label class="form-label">
@@ -135,7 +136,7 @@
 
                                     </div>
 
-                                    <!-- Show Password -->
+                                    <!-- Show password option -->
                                     <div class="form-check mb-4">
 
                                         <input
@@ -151,7 +152,7 @@
 
                                     </div>
 
-                                    <!-- Login Button -->
+                                    <!-- Login button -->
                                     <button
                                         type="submit"
                                         class="btn btn-primary w-100 login-btn">
@@ -167,7 +168,7 @@
                             </div>
 
                         </div>
-                        <!-- Right Side Ends -->
+                        <!-- Right section ends -->
 
                     </div>
 
@@ -179,10 +180,10 @@
 
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- External JavaScript -->
+    <!-- Custom JavaScript -->
     <script src="../assets/js/script.js"></script>
 
 </body>

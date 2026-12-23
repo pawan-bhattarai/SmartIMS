@@ -1,32 +1,30 @@
+
 <?php
 
-// ===============================================
-// SMART IMS
-// Login Authentication
-// ===============================================
+// SmartIMS Login Authentication
 
-// Start session to store user information
+// Start session
 session_start();
 
-// Include database connection
+// Connect to database
 include("../config/database.php");
 
-// Check if the form is submitted
+// Check form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Get username and password from login form
+    // Get login details
     $username = trim($_POST["username"]);
     $password = trim($_POST["password"]);
 
-    // SQL query to find active user
+    // Find active user
     $sql = "SELECT * FROM users
             WHERE username = ?
             AND status = 'Active'";
 
-    // Prepare statement (Prevents SQL Injection)
+    // Prepare SQL query
     $stmt = $conn->prepare($sql);
 
-    // Bind username parameter
+    // Bind username
     $stmt->bind_param("s", $username);
 
     // Execute query
@@ -38,17 +36,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Check if user exists
     if ($result->num_rows == 1) {
 
-        // Fetch user data
+        // Get user information
         $user = $result->fetch_assoc();
 
-        /*
-        ------------------------------------------------
-        NOTE:
-        Currently your password is stored as plain text.
-        Later we'll upgrade to password_hash().
-        ------------------------------------------------
-        */
-
+        // Check password
        $storedPassword = $user["password"];
 $isHashed = password_get_info($storedPassword)["algo"] !== null;
 
@@ -58,19 +49,19 @@ $passwordMatches = $isHashed
 
 if ($passwordMatches) {
 
-            // Store user information in session
+            // Store user details in session
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["full_name"] = $user["full_name"];
             $_SESSION["username"] = $user["username"];
             $_SESSION["role"] = $user["role"];
 
-            // Redirect to dashboard
+            // Go to dashboard
            header("Location: ../modules/dashboard/dashboard.php");
             exit();
 
         } else {
 
-            // Wrong password
+            // Invalid password
             header("Location: login.php?error=Invalid Password");
             exit();
 

@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -8,13 +9,11 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
 
-// =========================================================
-// CHECK SUPPLIER ID
-// =========================================================
+// Check supplier ID
 
 if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
 
@@ -27,9 +26,7 @@ if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
 $supplier_id = (int) $_GET["id"];
 
 
-// =========================================================
-// UPDATE SUPPLIER
-// =========================================================
+// Update supplier
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -41,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $status = $_POST["status"] ?? "Active";
 
 
-    // Validation
+    // Check supplier name
 
     if ($supplier_name === "") {
 
@@ -54,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // Validate status
+    // Check status
 
     if (!in_array($status, ["Active", "Inactive"])) {
 
@@ -63,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // Update query
+    // Update supplier details
 
     $sql = "UPDATE suppliers
             SET supplier_name = ?,
@@ -117,9 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-// =========================================================
-// FETCH SUPPLIER
-// =========================================================
+// Get supplier details
 
 $sql = "SELECT *
         FROM suppliers
@@ -134,7 +129,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 
-// Supplier does not exist
+// Check if supplier exists
 
 if ($result->num_rows !== 1) {
 
@@ -155,9 +150,7 @@ $supplier = $result->fetch_assoc();
 $stmt->close();
 
 
-// =========================================================
-// ERROR MESSAGE
-// =========================================================
+// Get error message
 
 $error = $_GET["error"] ?? "";
 
@@ -211,16 +204,12 @@ $error = $_GET["error"] ?? "";
 <body>
 
 
-<!-- =========================================================
-     SIDEBAR
-========================================================= -->
+<!-- Sidebar -->
 
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
+<!-- Main Content -->
 
 <div class="main-content">
 
@@ -230,9 +219,7 @@ $error = $_GET["error"] ?? "";
     <?php require_once "../../includes/navbar.php"; ?>
 
 
-    <!-- =====================================================
-         PAGE CONTENT
-    ====================================================== -->
+    <!-- Page Content -->
 
     <main class="page-content">
 
@@ -273,7 +260,7 @@ $error = $_GET["error"] ?? "";
         </div>
 
 
-        <!-- Error -->
+        <!-- Error Message -->
 
         <?php if ($error !== ""): ?>
 
@@ -288,7 +275,7 @@ $error = $_GET["error"] ?? "";
         <?php endif; ?>
 
 
-        <!-- Edit Form -->
+        <!-- Supplier Form -->
 
         <div class="dashboard-panel">
 
@@ -437,7 +424,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- Buttons -->
+                <!-- Form Buttons -->
 
                 <div class="mt-4">
 

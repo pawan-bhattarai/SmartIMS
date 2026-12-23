@@ -1,20 +1,19 @@
+
 <?php
 
 session_start();
 
-// Check if user is logged in
+// Check login
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
 
-// =========================================================
-// FETCH SUPPLIERS
-// =========================================================
+// Get suppliers
 
 $sql = "SELECT * FROM suppliers ORDER BY supplier_id DESC";
 
@@ -70,16 +69,12 @@ $result = $conn->query($sql);
 <body>
 
 
-<!-- =========================================================
-     SIDEBAR
-========================================================= -->
+<!-- Sidebar -->
 
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
+<!-- Main Content -->
 
 <div class="main-content">
 
@@ -89,14 +84,12 @@ $result = $conn->query($sql);
     <?php require_once "../../includes/navbar.php"; ?>
 
 
-    <!-- =====================================================
-         PAGE CONTENT
-    ====================================================== -->
+    <!-- Page Content -->
 
     <main class="page-content">
 
 
-        <!-- PAGE HEADER -->
+        <!-- Page Header -->
 
         <div class="d-flex justify-content-between align-items-center mb-4">
 
@@ -137,9 +130,7 @@ $result = $conn->query($sql);
 
 
 
-        <!-- =================================================
-             SUCCESS / ERROR MESSAGES
-        ================================================== -->
+        <!-- Success and Error Messages -->
 
         <?php if (isset($_GET["success"])): ?>
 
@@ -180,9 +171,7 @@ $result = $conn->query($sql);
 
 
 
-        <!-- =================================================
-             SUPPLIER TABLE
-        ================================================== -->
+        <!-- Supplier Table -->
 
         <div class="dashboard-panel">
 
@@ -192,7 +181,7 @@ $result = $conn->query($sql);
                 <table class="table table-hover align-middle">
 
 
-                    <!-- TABLE HEADER -->
+                    <!-- Table Header -->
 
                     <thead>
 
@@ -221,7 +210,7 @@ $result = $conn->query($sql);
                     </thead>
 
 
-                    <!-- TABLE BODY -->
+                    <!-- Table Body -->
 
                     <tbody>
 
@@ -342,7 +331,7 @@ $result = $conn->query($sql);
 
                                 <td class="text-center">
 
-                                    <!-- Edit -->
+                                    <!-- Edit Supplier -->
 
                                     <a
                                         href="edit_supplier.php?id=<?php echo $supplier['supplier_id']; ?>"
@@ -354,7 +343,7 @@ $result = $conn->query($sql);
                                     </a>
 
 
-                                    <!-- Delete -->
+                                    <!-- Delete Supplier -->
 
                                     <a
                                         href="delete_supplier.php?id=<?php echo $supplier['supplier_id']; ?>"
@@ -411,9 +400,7 @@ $result = $conn->query($sql);
 
 
 
-<!-- =========================================================
-     ADD SUPPLIER MODAL
-========================================================= -->
+<!-- Add Supplier Modal -->
 
 <div
     class="modal fade"
@@ -448,7 +435,7 @@ $result = $conn->query($sql);
             </div>
 
 
-            <!-- Form -->
+            <!-- Supplier Form -->
 
             <form
                 action="add_supplier.php"

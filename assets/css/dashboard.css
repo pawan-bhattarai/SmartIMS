@@ -1,9 +1,7 @@
-/* =========================================================
-   SmartIMS Dashboard
-   Main Dashboard Styles
-   ========================================================= */
 
-/* ---------- Global ---------- */
+/* SmartIMS Dashboard Styles */
+
+/* Global styles */
 
 * {
     margin: 0;
@@ -29,7 +27,7 @@ select {
 }
 
 
-/* ---------- Dashboard Layout ---------- */
+/* Dashboard layout */
 
 .dashboard-wrapper {
     display: flex;
@@ -37,7 +35,7 @@ select {
 }
 
 
-/* ---------- Sidebar ---------- */
+/* Sidebar */
 
 .sidebar {
     width: 250px;
@@ -54,7 +52,7 @@ select {
 }
 
 
-/* ---------- Logo ---------- */
+/* Sidebar logo */
 
 .sidebar-logo {
     padding: 25px 20px;
@@ -78,7 +76,7 @@ select {
 }
 
 
-/* ---------- Navigation ---------- */
+/* Sidebar menu */
 
 .sidebar-menu {
     list-style: none;
@@ -122,7 +120,7 @@ select {
 }
 
 
-/* ---------- Logout ---------- */
+/* Logout button */
 
 .sidebar-logout {
     padding: 15px 12px 25px;
@@ -146,7 +144,7 @@ select {
 }
 
 
-/* ---------- Main Content ---------- */
+/* Main content */
 
 .main-content {
     margin-left: 250px;
@@ -155,7 +153,7 @@ select {
 }
 
 
-/* ---------- Top Navbar ---------- */
+/* Top navbar */
 
 .top-navbar {
     height: 75px;
@@ -207,7 +205,7 @@ select {
 }
 
 
-/* ---------- Navbar Right ---------- */
+/* Navbar right section */
 
 .navbar-right {
     margin-left: auto;
@@ -270,7 +268,7 @@ select {
 }
 
 
-/* ---------- Page Content ---------- */
+/* Page content */
 
 .page-content {
     padding: 30px;
@@ -292,7 +290,7 @@ select {
 }
 
 
-/* ---------- Dashboard Cards ---------- */
+/* Dashboard cards */
 
 .stat-card {
     background: #ffffff;
@@ -345,7 +343,7 @@ select {
 }
 
 
-/* ---------- Icon Backgrounds ---------- */
+/* Card icon colors */
 
 .icon-blue {
     background: #e8f0ff;
@@ -373,7 +371,7 @@ select {
 }
 
 
-/* ---------- Dashboard Panels ---------- */
+/* Dashboard panels */
 
 .dashboard-panel {
     background: #ffffff;
@@ -402,7 +400,7 @@ select {
 }
 
 
-/* ---------- Tables ---------- */
+/* Dashboard tables */
 
 .dashboard-table {
     width: 100%;
@@ -429,7 +427,7 @@ select {
 }
 
 
-/* ---------- Status Badges ---------- */
+/* Status badges */
 
 .status-badge {
     display: inline-block;
@@ -455,7 +453,7 @@ select {
 }
 
 
-/* ---------- Low Stock ---------- */
+/* Low stock */
 
 .low-stock {
     color: #dc2626;
@@ -463,7 +461,7 @@ select {
 }
 
 
-/* ---------- Footer ---------- */
+/* Dashboard footer */
 
 .dashboard-footer {
     padding: 20px 30px;
@@ -472,7 +470,7 @@ select {
 }
 
 
-/* ---------- Responsive Design ---------- */
+/* Tablet responsive design */
 
 @media (max-width: 992px) {
 
@@ -494,6 +492,8 @@ select {
     }
 }
 
+
+/* Mobile responsive design */
 
 @media (max-width: 768px) {
 
@@ -527,6 +527,8 @@ select {
     }
 }
 
+
+/* Small screen design */
 
 @media (max-width: 576px) {
 

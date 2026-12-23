@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -8,13 +9,11 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
 
-// =========================================================
-// CHECK SUPPLIER ID
-// =========================================================
+// Check supplier ID
 
 if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
 
@@ -30,9 +29,7 @@ if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
 $supplier_id = (int) $_GET["id"];
 
 
-// =========================================================
-// DELETE SUPPLIER
-// =========================================================
+// Delete supplier
 
 $sql = "DELETE FROM suppliers
         WHERE supplier_id = ?";

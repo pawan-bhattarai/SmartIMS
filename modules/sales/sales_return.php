@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -17,11 +18,7 @@ $invoice_search =
     trim($_GET["invoice"] ?? "");
 
 
-/*
-|--------------------------------------------------------------------------
-| Search Invoice
-|--------------------------------------------------------------------------
-*/
+// Search invoice
 
 if ($invoice_search !== "") {
 
@@ -86,11 +83,7 @@ if ($invoice_search !== "") {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Process Return
-|--------------------------------------------------------------------------
-*/
+// Process return
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -117,11 +110,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     try {
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Lock Sale
-        |--------------------------------------------------------------------------
-        */
+        // Lock sale
 
         $saleStmt = $conn->prepare("
             SELECT *
@@ -153,11 +142,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Get Sale Details
-        |--------------------------------------------------------------------------
-        */
+        // Get sale details
 
         $detailStmt = $conn->prepare("
             SELECT
@@ -256,11 +241,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | Restore Stock
-            |--------------------------------------------------------------------------
-            */
+            // Restore stock
 
             $stockStmt->bind_param(
                 "ii",
@@ -275,11 +256,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $return_quantity;
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | Remaining Quantity
-            |--------------------------------------------------------------------------
-            */
+            // Calculate remaining quantity
 
             $remaining_quantity =
                 $original_quantity -
@@ -298,9 +275,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             } else {
 
 
-                /*
-                | Calculate remaining subtotal
-                */
+                // Calculate remaining subtotal
 
                 $price =
                     floatval(
@@ -345,11 +320,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Check Remaining Sale
-        |--------------------------------------------------------------------------
-        */
+        // Check remaining sale
 
         $remainingStmt = $conn->prepare("
             SELECT COUNT(*) AS total
@@ -372,11 +343,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $remainingStmt->close();
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | If everything returned, delete sale
-        |--------------------------------------------------------------------------
-        */
+        // Delete sale if fully returned
 
         if (
             intval($remaining["total"]) === 0
@@ -400,11 +367,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } else {
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | Recalculate Sale Total
-            |--------------------------------------------------------------------------
-            */
+            // Recalculate sale total
 
             $newSubtotalStmt =
                 $conn->prepare("
@@ -480,11 +443,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | Commit
-        |--------------------------------------------------------------------------
-        */
+        // Commit transaction
 
         $conn->commit();
 
@@ -563,6 +522,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <main class="main-content">
 
 
+        <!-- Search section -->
+
         <div class="sales-create-header">
 
             <div>
@@ -631,7 +592,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <?php endif; ?>
 
 
-        <!-- SEARCH -->
+        <!-- Invoice search -->
 
         <div class="sales-create-card mb-4">
 

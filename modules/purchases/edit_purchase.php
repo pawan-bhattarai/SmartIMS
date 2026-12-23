@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -27,9 +28,7 @@ if ($purchase_id <= 0) {
 }
 
 
-// =========================================================
-// UPDATE PURCHASE
-// =========================================================
+// Update purchase
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -72,9 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // CHECK INVOICE
-    // -----------------------------------------------------
+    // Check invoice number
 
     $check = $conn->prepare("
         SELECT purchase_id
@@ -106,9 +103,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $check->close();
 
 
-    // =====================================================
-    // TRANSACTION
-    // =====================================================
+    // Start transaction
 
     $conn->begin_transaction();
 
@@ -116,9 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     try {
 
 
-        // -------------------------------------------------
-        // GET OLD PURCHASE DETAILS
-        // -------------------------------------------------
+        // Get old purchase items
 
         $old_stmt = $conn->prepare("
             SELECT
@@ -154,9 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $old_stmt->close();
 
 
-        // -------------------------------------------------
-        // RESTORE STOCK
-        // -------------------------------------------------
+        // Restore previous stock
 
         $restore_stmt = $conn->prepare("
             UPDATE products
@@ -195,9 +186,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $restore_stmt->close();
 
 
-        // -------------------------------------------------
-        // DELETE OLD DETAILS
-        // -------------------------------------------------
+        // Delete old purchase details
 
         $delete_details = $conn->prepare("
             DELETE FROM purchase_details
@@ -219,9 +208,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $delete_details->close();
 
 
-        // -------------------------------------------------
-        // CALCULATE NEW TOTAL
-        // -------------------------------------------------
+        // Calculate new total
 
         $total_amount = 0;
 
@@ -277,9 +264,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        // -------------------------------------------------
-        // UPDATE PURCHASE
-        // -------------------------------------------------
+        // Update purchase information
 
         $purchase_stmt = $conn->prepare("
             UPDATE purchases
@@ -319,9 +304,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $purchase_stmt->close();
 
 
-        // -------------------------------------------------
-        // INSERT NEW DETAILS
-        // -------------------------------------------------
+        // Save new purchase details
 
         $detail_stmt = $conn->prepare("
             INSERT INTO purchase_details
@@ -336,9 +319,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ");
 
 
-        // -------------------------------------------------
-        // ADD NEW STOCK
-        // -------------------------------------------------
+        // Update product stock
 
         $stock_stmt = $conn->prepare("
             UPDATE products
@@ -403,9 +384,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stock_stmt->close();
 
 
-        // -------------------------------------------------
-        // COMMIT
-        // -------------------------------------------------
+        // Commit transaction
 
         $conn->commit();
 
@@ -436,9 +415,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-// =========================================================
-// FETCH PURCHASE
-// =========================================================
+// Get purchase information
 
 $stmt = $conn->prepare("
     SELECT *
@@ -472,9 +449,7 @@ if (!$purchase) {
 }
 
 
-// =========================================================
-// FETCH PURCHASE DETAILS
-// =========================================================
+// Get purchase items
 
 $detail_stmt = $conn->prepare("
     SELECT
@@ -517,9 +492,7 @@ while (
 $detail_stmt->close();
 
 
-// =========================================================
-// FETCH SUPPLIERS
-// =========================================================
+// Get active suppliers
 
 $suppliers = $conn->query("
     SELECT supplier_id, supplier_name
@@ -529,9 +502,7 @@ $suppliers = $conn->query("
 ");
 
 
-// =========================================================
-// FETCH PRODUCTS
-// =========================================================
+// Get active products
 
 $products = $conn->query("
     SELECT
@@ -563,19 +534,27 @@ $error = $_GET["error"] ?? "";
 <title>SmartIMS | Edit Purchase</title>
 
 
+<!-- Bootstrap CSS -->
+
 <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
     rel="stylesheet">
 
+
+<!-- Font Awesome -->
 
 <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 
+<!-- Main CSS -->
+
 <link
     rel="stylesheet"
     href="../../assets/css/style.css">
+
+<!-- Dashboard CSS -->
 
 <link
     rel="stylesheet"
@@ -587,11 +566,15 @@ $error = $_GET["error"] ?? "";
 <body>
 
 
+<!-- Sidebar -->
+
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
 <div class="main-content">
 
+
+<!-- Navbar -->
 
 <?php require_once "../../includes/navbar.php"; ?>
 
@@ -636,6 +619,8 @@ Back to Purchases
 </div>
 
 
+<!-- Error message -->
+
 <?php if ($error !== ""): ?>
 
 <div class="alert alert-danger">
@@ -661,7 +646,7 @@ Back to Purchases
     value="<?php echo $purchase_id; ?>">
 
 
-<!-- PURCHASE INFO -->
+<!-- Purchase information -->
 
 <h5 class="fw-bold">
 
@@ -801,7 +786,7 @@ Pending
 </div>
 
 
-<!-- PRODUCTS -->
+<!-- Purchase items -->
 
 <div
     class="d-flex justify-content-between align-items-center mt-4">
@@ -1005,7 +990,7 @@ while (
 </div>
 
 
-<!-- TOTAL -->
+<!-- Grand total -->
 
 <div
     class="row justify-content-end mt-3">
@@ -1053,7 +1038,7 @@ Rs. 0.00
 </div>
 
 
-<!-- REMARKS -->
+<!-- Remarks -->
 
 <div class="mt-4">
 
@@ -1072,7 +1057,7 @@ Remarks
 </div>
 
 
-<!-- BUTTONS -->
+<!-- Form buttons -->
 
 <div
     class="d-flex justify-content-end gap-2 mt-4">
@@ -1115,9 +1100,7 @@ Update Purchase
 <script>
 
 
-// =========================================================
-// PRODUCT OPTIONS TEMPLATE
-// =========================================================
+// Product options
 
 const productOptions = `
 
@@ -1162,9 +1145,7 @@ while (
 `;
 
 
-// =========================================================
-// ADD ROW
-// =========================================================
+// Add product row
 
 document.getElementById("addRow")
 .addEventListener(
@@ -1217,9 +1198,7 @@ document.getElementById("addRow")
 );
 
 
-// =========================================================
-// REMOVE ROW
-// =========================================================
+// Remove product row
 
 document.addEventListener(
     "click",
@@ -1256,9 +1235,7 @@ document.addEventListener(
 );
 
 
-// =========================================================
-// PRODUCT CHANGE
-// =========================================================
+// Handle product selection
 
 document.addEventListener(
     "change",
@@ -1299,9 +1276,7 @@ document.addEventListener(
 );
 
 
-// =========================================================
-// INPUT
-// =========================================================
+// Handle quantity and price changes
 
 document.addEventListener(
     "input",
@@ -1328,9 +1303,7 @@ document.addEventListener(
 );
 
 
-// =========================================================
-// CALCULATE ROW
-// =========================================================
+// Calculate row subtotal
 
 function calculateRow(row) {
 
@@ -1366,9 +1339,7 @@ function calculateRow(row) {
 }
 
 
-// =========================================================
-// TOTAL
-// =========================================================
+// Calculate grand total
 
 function calculateTotal() {
 
@@ -1414,9 +1385,7 @@ function calculateTotal() {
 }
 
 
-// =========================================================
-// INITIAL TOTAL
-// =========================================================
+// Calculate total on page load
 
 calculateTotal();
 

@@ -1,14 +1,9 @@
-/* part 1
-
- SMARTIMS DATABASE
-*/
+/* SmartIMS Database */
 
 CREATE DATABASE IF NOT EXISTS smartims;
 USE smartims;
 
-/*
- USERS TABLE
-*/
+/* Users Table */
 
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -26,10 +21,7 @@ INSERT INTO users
 VALUES
 ('Pawan Bhattarai','pawan','pawan@example.com','admin123','Admin');
 
-
-
-CATEGORIES TABLE
-*/
+/* Categories Table */
 
 CREATE TABLE categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -48,9 +40,7 @@ VALUES
 ('Bakery','Bread and bakery products'),
 ('Household','Cleaning and household items');
 
-/* 
- SUPPLIERS TABLE
-*/
+/* Suppliers Table */
 
 CREATE TABLE suppliers (
     supplier_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -70,10 +60,7 @@ VALUES
 ('Unilever Nepal', 'Hari Thapa', '9822222222', 'unilever@gmail.com', 'Lalitpur'),
 ('Bottlers Nepal', 'Sita Rai', '9833333333', 'bottlers@gmail.com', 'Bhaktapur');
 
-/* 
-PART 4 
- PRODUCTS TABLE
-*/
+/* Products Table */
 
 CREATE TABLE products (
 
@@ -124,10 +111,7 @@ CREATE TABLE products (
 
 );
 
-/* part 5
-
- PURCHASES TABLE
-  */
+/* Purchases Table */
 
 CREATE TABLE purchases (
 
@@ -158,8 +142,7 @@ CREATE TABLE purchases (
 
 );
 
-/* part 6
- PURCHASE DETAILS TABLE*/
+/* Purchase Details Table */
 
 CREATE TABLE purchase_details (
 
@@ -184,10 +167,7 @@ CREATE TABLE purchase_details (
 
 );
 
-
-/* 
-   PART 7 
-   SALES TABLE*/
+/* Sales Table */
 
 CREATE TABLE sales (
 
@@ -216,8 +196,7 @@ CREATE TABLE sales (
 
 );
 
-/* part 8
- SALE DETAILS TABLE*/
+/* Sale Details Table */
 
 CREATE TABLE sale_details (
 
@@ -242,8 +221,7 @@ CREATE TABLE sale_details (
 
 );
 
-/*PART 9 
-   INDEXES */
+/* Indexes */
 
 CREATE INDEX idx_product_name
 ON products(product_name);
@@ -253,4 +231,3 @@ ON products(category_id);
 
 CREATE INDEX idx_supplier
 ON products(supplier_id);
-    

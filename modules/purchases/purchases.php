@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -10,9 +11,7 @@ if (!isset($_SESSION["user_id"])) {
 require_once "../../config/database.php";
 
 
-// =========================================================
-// FETCH PURCHASES
-// =========================================================
+// Fetch purchases
 
 $sql = "
     SELECT
@@ -31,9 +30,7 @@ $sql = "
 $result = $conn->query($sql);
 
 
-// =========================================================
-// MESSAGES
-// =========================================================
+// Get messages
 
 $success = $_GET["success"] ?? "";
 $error = $_GET["error"] ?? "";
@@ -84,33 +81,27 @@ $error = $_GET["error"] ?? "";
 <body>
 
 
-<!-- =====================================================
-     SIDEBAR
-===================================================== -->
+<!-- Sidebar -->
 
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
-<!-- =====================================================
-     MAIN CONTENT
-===================================================== -->
+<!-- Main content -->
 
 <div class="main-content">
 
 
-    <!-- NAVBAR -->
+    <!-- Navbar -->
 
     <?php require_once "../../includes/navbar.php"; ?>
 
 
-    <!-- PAGE CONTENT -->
+    <!-- Page content -->
 
     <main class="page-content">
 
 
-        <!-- =================================================
-             PAGE HEADER
-        ================================================== -->
+        <!-- Page header -->
 
         <div
             class="d-flex justify-content-between align-items-center mb-4">
@@ -150,9 +141,7 @@ $error = $_GET["error"] ?? "";
         </div>
 
 
-        <!-- =================================================
-             ALERTS
-        ================================================== -->
+        <!-- Alerts -->
 
 
         <?php if ($success !== ""): ?>
@@ -195,9 +184,7 @@ $error = $_GET["error"] ?? "";
         <?php endif; ?>
 
 
-        <!-- =================================================
-             PURCHASE TABLE
-        ================================================== -->
+        <!-- Purchase table -->
 
 
         <div class="dashboard-panel">
@@ -291,7 +278,7 @@ $error = $_GET["error"] ?? "";
                             <tr>
 
 
-                                <!-- NUMBER -->
+                                <!-- Number -->
 
                                 <td>
 
@@ -300,7 +287,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- INVOICE -->
+                                <!-- Invoice -->
 
                                 <td>
 
@@ -319,7 +306,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- SUPPLIER -->
+                                <!-- Supplier -->
 
                                 <td>
 
@@ -339,7 +326,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- DATE -->
+                                <!-- Date -->
 
                                 <td>
 
@@ -363,7 +350,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- TOTAL -->
+                                <!-- Total amount -->
 
                                 <td>
 
@@ -385,7 +372,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- PAYMENT STATUS -->
+                                <!-- Payment status -->
 
                                 <td>
 
@@ -429,7 +416,7 @@ $error = $_GET["error"] ?? "";
                                 </td>
 
 
-                                <!-- ACTIONS -->
+                                <!-- Actions -->
 
                                 <td class="text-center">
 
@@ -439,7 +426,7 @@ $error = $_GET["error"] ?? "";
                                         role="group">
 
 
-                                        <!-- VIEW / EDIT -->
+                                        <!-- Edit -->
 
                                         <a
                                             href="edit_purchase.php?id=<?php echo $purchase["purchase_id"]; ?>"
@@ -453,7 +440,7 @@ $error = $_GET["error"] ?? "";
                                         </a>
 
 
-                                        <!-- DELETE -->
+                                        <!-- Delete -->
 
                                         <a
                                             href="delete_purchase.php?id=<?php echo $purchase["purchase_id"]; ?>"
@@ -483,7 +470,7 @@ $error = $_GET["error"] ?? "";
                     <?php else: ?>
 
 
-                        <!-- EMPTY STATE -->
+                        <!-- No purchases found -->
 
                         <tr>
 
@@ -557,9 +544,7 @@ $error = $_GET["error"] ?? "";
 </div>
 
 
-<!-- =====================================================
-     BOOTSTRAP JS
-===================================================== -->
+<!-- Bootstrap JS -->
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">

@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -10,9 +11,7 @@ if (!isset($_SESSION["user_id"])) {
 require_once "../../config/database.php";
 
 
-// =========================================================
-// FETCH SUPPLIERS
-// =========================================================
+// Get active suppliers
 
 $suppliers = $conn->query("
     SELECT supplier_id, supplier_name
@@ -22,9 +21,7 @@ $suppliers = $conn->query("
 ");
 
 
-// =========================================================
-// FETCH PRODUCTS
-// =========================================================
+// Get active products
 
 $products = $conn->query("
     SELECT
@@ -41,9 +38,7 @@ $products = $conn->query("
 ");
 
 
-// =========================================================
-// PROCESS PURCHASE
-// =========================================================
+// Process purchase
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -66,9 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $prices = $_POST["purchase_price"] ?? [];
 
 
-    // -----------------------------------------------------
-    // BASIC VALIDATION
-    // -----------------------------------------------------
+    // Validate purchase details
 
     if ($supplier_id <= 0) {
 
@@ -100,9 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // -----------------------------------------------------
-    // CHECK INVOICE NUMBER
-    // -----------------------------------------------------
+    // Check invoice number
 
     $check = $conn->prepare("
         SELECT purchase_id
@@ -131,18 +122,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $check->close();
 
 
-    // =====================================================
-    // START TRANSACTION
-    // =====================================================
+    // Start transaction
 
     $conn->begin_transaction();
 
 
     try {
 
-        // -------------------------------------------------
-        // CALCULATE TOTAL
-        // -------------------------------------------------
+        // Calculate total
 
         $total_amount = 0;
 
@@ -186,9 +173,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        // -------------------------------------------------
-        // INSERT PURCHASE
-        // -------------------------------------------------
+        // Save purchase
 
         $purchase_stmt = $conn->prepare("
             INSERT INTO purchases
@@ -235,9 +220,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $purchase_stmt->close();
 
 
-        // -------------------------------------------------
-        // INSERT PURCHASE DETAILS
-        // -------------------------------------------------
+        // Save purchase items
 
         $detail_stmt = $conn->prepare("
             INSERT INTO purchase_details
@@ -252,9 +235,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ");
 
 
-        // -------------------------------------------------
-        // UPDATE STOCK
-        // -------------------------------------------------
+        // Update product stock
 
         $stock_stmt = $conn->prepare("
             UPDATE products
@@ -279,7 +260,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $item["subtotal"];
 
 
-            // Insert detail
+            // Insert purchase item
 
             $detail_stmt->bind_param(
                 "iiidd",
@@ -321,9 +302,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stock_stmt->close();
 
 
-        // -------------------------------------------------
-        // EVERYTHING SUCCESSFUL
-        // -------------------------------------------------
+        // Complete purchase
 
         $conn->commit();
 
@@ -337,9 +316,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } catch (Exception $e) {
 
-        // -------------------------------------------------
-        // ROLLBACK
-        // -------------------------------------------------
+        // Rollback transaction
 
         $conn->rollback();
 
@@ -372,19 +349,27 @@ $error = $_GET["error"] ?? "";
     <title>SmartIMS | Add Purchase</title>
 
 
+    <!-- Bootstrap CSS -->
+
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
+
+    <!-- Font Awesome -->
 
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 
+    <!-- Main CSS -->
+
     <link
         rel="stylesheet"
         href="../../assets/css/style.css">
+
+    <!-- Dashboard CSS -->
 
     <link
         rel="stylesheet"
@@ -396,11 +381,15 @@ $error = $_GET["error"] ?? "";
 <body>
 
 
+<!-- Sidebar -->
+
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
 <div class="main-content">
 
+
+<!-- Navbar -->
 
 <?php require_once "../../includes/navbar.php"; ?>
 
@@ -408,7 +397,7 @@ $error = $_GET["error"] ?? "";
 <main class="page-content">
 
 
-    <!-- HEADER -->
+    <!-- Page header -->
 
     <div
         class="d-flex justify-content-between align-items-center mb-4">
@@ -447,7 +436,7 @@ $error = $_GET["error"] ?? "";
     </div>
 
 
-    <!-- ERROR -->
+    <!-- Error message -->
 
     <?php if ($error !== ""): ?>
 
@@ -472,7 +461,7 @@ $error = $_GET["error"] ?? "";
             id="purchaseForm">
 
 
-            <!-- PURCHASE INFORMATION -->
+            <!-- Purchase information -->
 
             <h5 class="fw-bold">
 
@@ -581,7 +570,7 @@ $error = $_GET["error"] ?? "";
             </div>
 
 
-            <!-- PRODUCTS -->
+            <!-- Purchase items -->
 
             <div
                 class="d-flex justify-content-between align-items-center mt-4">
@@ -780,7 +769,7 @@ $error = $_GET["error"] ?? "";
             </div>
 
 
-            <!-- TOTAL -->
+            <!-- Grand total -->
 
             <div class="row justify-content-end mt-3">
 
@@ -828,7 +817,7 @@ $error = $_GET["error"] ?? "";
             </div>
 
 
-            <!-- REMARKS -->
+            <!-- Remarks -->
 
             <div class="mt-4">
 
@@ -847,7 +836,7 @@ $error = $_GET["error"] ?? "";
             </div>
 
 
-            <!-- BUTTONS -->
+            <!-- Form buttons -->
 
             <div
                 class="d-flex justify-content-end gap-2 mt-4">
@@ -886,6 +875,8 @@ $error = $_GET["error"] ?? "";
 </div>
 
 
+<!-- Bootstrap JS -->
+
 <script
 src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
 </script>
@@ -894,9 +885,7 @@ src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.j
 <script>
 
 
-// =========================================================
-// ADD PRODUCT ROW
-// =========================================================
+// Add product row
 
 document.getElementById("addRow").addEventListener(
     "click",
@@ -928,9 +917,7 @@ document.getElementById("addRow").addEventListener(
 );
 
 
-// =========================================================
-// REMOVE ROW
-// =========================================================
+// Remove product row
 
 document.addEventListener(
     "click",
@@ -961,9 +948,7 @@ document.addEventListener(
 );
 
 
-// =========================================================
-// PRODUCT PRICE AUTO-FILL
-// =========================================================
+// Auto-fill product price
 
 document.addEventListener(
     "change",
@@ -1003,9 +988,7 @@ document.addEventListener(
 );
 
 
-// =========================================================
-// CALCULATE
-// =========================================================
+// Calculate totals on input
 
 document.addEventListener(
     "input",

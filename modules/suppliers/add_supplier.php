@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -8,10 +9,10 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
-// Only allow POST requests
+// Allow POST requests only
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: suppliers.php");
     exit();
@@ -19,8 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 
 
-// GET FORM DATA
-// =========================================================
+// Get form data
 
 $supplier_name = trim($_POST["supplier_name"] ?? "");
 $contact_person = trim($_POST["contact_person"] ?? "");
@@ -30,9 +30,7 @@ $address = trim($_POST["address"] ?? "");
 $status = $_POST["status"] ?? "Active";
 
 
-// =========================================================
-// VALIDATION
-// =========================================================
+// Validate supplier data
 
 if ($supplier_name === "") {
 
@@ -44,7 +42,7 @@ if ($supplier_name === "") {
 }
 
 
-// Make sure status is valid
+// Check status
 
 if (!in_array($status, ["Active", "Inactive"])) {
 
@@ -53,9 +51,7 @@ if (!in_array($status, ["Active", "Inactive"])) {
 }
 
 
-// =========================================================
-// INSERT SUPPLIER
-// =========================================================
+// Add supplier
 
 $sql = "INSERT INTO suppliers
         (supplier_name, contact_person, phone, email, address, status)
@@ -74,9 +70,7 @@ $stmt->bind_param(
 );
 
 
-// =========================================================
-// EXECUTE
-// =========================================================
+// Execute query
 
 if ($stmt->execute()) {
 

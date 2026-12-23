@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -10,11 +11,7 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| SALES SUMMARY
-|--------------------------------------------------------------------------
-*/
+// Sales Summary
 
 // Today's sales
 $todaySales = 0;
@@ -82,11 +79,7 @@ if ($result) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| SALES LIST
-|--------------------------------------------------------------------------
-*/
+// Sales List
 
 $query = "
     SELECT 
@@ -149,11 +142,11 @@ $salesResult = $conn->query($query);
     <?php require_once "../../includes/slidebar.php"; ?>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- Main Content -->
 
     <main class="main-content">
 
-        <!-- TOP HEADER -->
+        <!-- Sales Header -->
 
         <div class="sales-header">
 
@@ -202,11 +195,11 @@ $salesResult = $conn->query($query);
 
 </div>
 
-        <!-- SUMMARY CARDS -->
+        <!-- Summary Cards -->
 
         <div class="row g-4 mb-4">
 
-            <!-- TODAY SALES -->
+            <!-- Today's Sales -->
 
             <div class="col-xl-3 col-md-6">
 
@@ -236,7 +229,7 @@ $salesResult = $conn->query($query);
             </div>
 
 
-            <!-- TRANSACTIONS -->
+            <!-- Today's Transactions -->
 
             <div class="col-xl-3 col-md-6">
 
@@ -265,7 +258,7 @@ $salesResult = $conn->query($query);
             </div>
 
 
-            <!-- TOTAL SALES -->
+            <!-- Total Sales -->
 
             <div class="col-xl-3 col-md-6">
 
@@ -294,7 +287,7 @@ $salesResult = $conn->query($query);
             </div>
 
 
-            <!-- TOTAL REVENUE -->
+            <!-- Total Revenue -->
 
             <div class="col-xl-3 col-md-6">
 
@@ -326,12 +319,12 @@ $salesResult = $conn->query($query);
         </div>
 
 
-        <!-- SALES TABLE CARD -->
+        <!-- Sales Table -->
 
         <div class="sales-table-card">
 
 
-            <!-- TABLE HEADER -->
+            <!-- Table Header -->
 
             <div class="sales-table-header">
 
@@ -375,7 +368,7 @@ $salesResult = $conn->query($query);
             </div>
 
 
-            <!-- TABLE -->
+            <!-- Sales Table -->
 
             <div class="table-responsive">
 
@@ -571,7 +564,7 @@ $salesResult = $conn->query($query);
 
                                 <div class="sale-actions">
 
-                                    <!-- VIEW -->
+                                    <!-- View Sale -->
 
                                     <a
                                         href="sale_view.php?id=<?php echo $sale["sale_id"]; ?>"
@@ -583,7 +576,7 @@ $salesResult = $conn->query($query);
                                     </a>
 
 
-                                    <!-- EDIT -->
+                                    <!-- Edit Sale -->
 
                                     <a
                                         href="sale_edit.php?id=<?php echo $sale["sale_id"]; ?>"
@@ -595,7 +588,7 @@ $salesResult = $conn->query($query);
                                     </a>
 
 
-                                    <!-- RETURN -->
+                                    <!-- Return Sale -->
 
                                     <a
                                         href="sales_return.php?id=<?php echo $sale["sale_id"]; ?>"
@@ -607,7 +600,7 @@ $salesResult = $conn->query($query);
                                     </a>
 
 
-                                    <!-- DELETE -->
+                                    <!-- Delete Sale -->
 
                                     <a
                                         href="sale_delete.php?id=<?php echo $sale["sale_id"]; ?>"
@@ -685,7 +678,7 @@ $salesResult = $conn->query($query);
 </div>
 
 
-<!-- SEARCH SCRIPT -->
+<!-- Search Script -->
 
 <script>
 

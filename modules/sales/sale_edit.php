@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -17,11 +18,7 @@ if ($sale_id <= 0) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Get Sale
-|--------------------------------------------------------------------------
-*/
+// Get sale
 
 $stmt = $conn->prepare("
     SELECT *
@@ -45,11 +42,7 @@ if (!$sale) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Update Sale
-|--------------------------------------------------------------------------
-*/
+// Update sale
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -89,11 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Calculate Existing Subtotal
-    |--------------------------------------------------------------------------
-    */
+    // Calculate subtotal
 
     $subtotalStmt = $conn->prepare("
         SELECT SUM(subtotal) AS subtotal
@@ -131,11 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Update Sale
-    |--------------------------------------------------------------------------
-    */
+    // Save sale changes
 
     $updateStmt = $conn->prepare("
         UPDATE sales
@@ -182,11 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Current subtotal
-|--------------------------------------------------------------------------
-*/
+// Get current subtotal
 
 $subtotalStmt = $conn->prepare("
     SELECT SUM(subtotal) AS subtotal
@@ -476,7 +457,7 @@ $subtotal =
                         </div>
 
 
-                        <!-- Buttons -->
+                        <!-- Action buttons -->
 
                         <div class="d-flex gap-2">
 

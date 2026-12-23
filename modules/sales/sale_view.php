@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -17,11 +18,7 @@ if ($sale_id <= 0) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Get Sale Information
-|--------------------------------------------------------------------------
-*/
+// Get sale information
 
 $saleStmt = $conn->prepare("
     SELECT
@@ -48,11 +45,7 @@ if (!$sale) {
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Get Sale Details
-|--------------------------------------------------------------------------
-*/
+// Get sale details
 
 $detailStmt = $conn->prepare("
     SELECT
@@ -120,7 +113,7 @@ $detailResult = $detailStmt->get_result();
     <main class="main-content">
 
 
-        <!-- ACTION BAR -->
+        <!-- Action bar -->
 
         <div class="invoice-action-bar no-print">
 
@@ -164,12 +157,12 @@ $detailResult = $detailStmt->get_result();
         </div>
 
 
-        <!-- INVOICE -->
+        <!-- Invoice -->
 
         <div class="invoice-container">
 
 
-            <!-- HEADER -->
+            <!-- Invoice header -->
 
             <div class="invoice-header">
 
@@ -225,7 +218,7 @@ $detailResult = $detailStmt->get_result();
             <hr>
 
 
-            <!-- CUSTOMER INFORMATION -->
+            <!-- Customer information -->
 
             <div class="invoice-info-row">
 
@@ -297,7 +290,7 @@ $detailResult = $detailStmt->get_result();
             </div>
 
 
-            <!-- PRODUCT TABLE -->
+            <!-- Product table -->
 
             <div class="table-responsive mt-4">
 
@@ -445,7 +438,7 @@ $detailResult = $detailStmt->get_result();
             </div>
 
 
-            <!-- TOTALS -->
+            <!-- Invoice totals -->
 
             <div class="invoice-bottom">
 
@@ -570,7 +563,7 @@ $detailResult = $detailStmt->get_result();
             </div>
 
 
-            <!-- FOOTER -->
+            <!-- Invoice footer -->
 
             <div class="invoice-footer">
 

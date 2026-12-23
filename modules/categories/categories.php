@@ -1,18 +1,17 @@
+
 <?php
 
-// =========================================================
-// SmartIMS - Categories Management
-// =========================================================
+// Categories management
 
 session_start();
 
-// Protect page
+// Check user login
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
     exit();
 }
 
-// Database connection
+// Connect to database
 require_once "../../config/database.php";
 
 // Get all categories
@@ -33,7 +32,7 @@ $result = $conn->query($query);
 
     <title>SmartIMS | Categories</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap CSS -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
         rel="stylesheet">
@@ -54,16 +53,12 @@ $result = $conn->query($query);
 <body>
 
 
-<!-- =========================================================
-     SIDEBAR
-========================================================= -->
+<!-- Sidebar -->
 
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
+<!-- Main content -->
 
 <div class="main-content">
 
@@ -73,14 +68,12 @@ $result = $conn->query($query);
     <?php require_once "../../includes/navbar.php"; ?>
 
 
-    <!-- =====================================================
-         PAGE CONTENT
-    ====================================================== -->
+    <!-- Page content -->
 
     <main class="page-content">
 
 
-        <!-- Page Heading -->
+        <!-- Page heading -->
 
         <div class="d-flex justify-content-between align-items-center mb-4">
 
@@ -103,7 +96,7 @@ $result = $conn->query($query);
             </div>
 
 
-            <!-- Add Category Button -->
+            <!-- Add category button -->
 
             <button
                 type="button"
@@ -120,14 +113,12 @@ $result = $conn->query($query);
         </div>
 
 
-        <!-- =================================================
-             CATEGORY TABLE
-        ================================================== -->
+        <!-- Category table -->
 
         <div class="dashboard-panel">
 
 
-            <!-- Table Header -->
+            <!-- Table header -->
 
             <div class="panel-header">
 
@@ -148,7 +139,7 @@ $result = $conn->query($query);
                 </div>
 
 
-                <!-- Search -->
+                <!-- Search box -->
 
                 <div style="max-width: 280px;">
 
@@ -173,7 +164,7 @@ $result = $conn->query($query);
             </div>
 
 
-            <!-- Table -->
+            <!-- Category list -->
 
             <div class="table-responsive">
 
@@ -227,7 +218,7 @@ $result = $conn->query($query);
                             <tr>
 
 
-                                <!-- ID -->
+                                <!-- Category ID -->
 
                                 <td>
 
@@ -238,7 +229,7 @@ $result = $conn->query($query);
                                 </td>
 
 
-                                <!-- Category Name -->
+                                <!-- Category name -->
 
                                 <td>
 
@@ -255,7 +246,7 @@ $result = $conn->query($query);
                                 </td>
 
 
-                                <!-- Description -->
+                                <!-- Category description -->
 
                                 <td>
 
@@ -270,7 +261,7 @@ $result = $conn->query($query);
                                 </td>
 
 
-                                <!-- Status -->
+                                <!-- Category status -->
 
                                 <td>
 
@@ -297,7 +288,7 @@ $result = $conn->query($query);
                                 </td>
 
 
-                                <!-- Created Date -->
+                                <!-- Created date -->
 
                                 <td>
 
@@ -313,28 +304,28 @@ $result = $conn->query($query);
                                 </td>
 
 
-                                <!-- Actions -->
+                                <!-- Action buttons -->
 
                                 <td class="text-center">
 
 
                                     <a
-                                   href="edit_category.php?id=<?php echo $category['category_id']; ?>"
-                                 class="btn btn-sm btn-outline-primary me-1"
-                                  title="Edit">
+                                    href="edit_category.php?id=<?php echo $category['category_id']; ?>"
+                                  class="btn btn-sm btn-outline-primary me-1"
+                                   title="Edit">
 
-                                    <i class="fa-solid fa-pen"></i>
+                                     <i class="fa-solid fa-pen"></i>
                                                                         
                                     </a>
 
 
                                                                         <a
-                                        href="delete_category.php?id=<?php echo $category['category_id']; ?>"
-                                        class="btn btn-sm btn-outline-danger"
-                                        title="Delete"
-                                        onclick="return confirm('Are you sure you want to delete this category?');">
+                                         href="delete_category.php?id=<?php echo $category['category_id']; ?>"
+                                         class="btn btn-sm btn-outline-danger"
+                                         title="Delete"
+                                         onclick="return confirm('Are you sure you want to delete this category?');">
 
-                                        <i class="fa-solid fa-trash"></i>
+                                         <i class="fa-solid fa-trash"></i>
 
                                     </a>
 
@@ -391,9 +382,7 @@ $result = $conn->query($query);
 </div>
 
 
-<!-- =========================================================
-     ADD CATEGORY MODAL
-========================================================= -->
+<!-- Add category modal -->
 
 <div
     class="modal fade"
@@ -405,7 +394,7 @@ $result = $conn->query($query);
 
         <div class="modal-content">
 
-            <!-- Header -->
+            <!-- Modal header -->
 
             <div class="modal-header">
 
@@ -426,13 +415,13 @@ $result = $conn->query($query);
             </div>
 
 
-            <!-- FORM START -->
+            <!-- Category form -->
 
             <form action="add_category.php" method="POST">
 
                 <div class="modal-body">
 
-                    <!-- Category Name -->
+                    <!-- Category name field -->
 
                     <div class="mb-3">
 
@@ -450,7 +439,7 @@ $result = $conn->query($query);
                     </div>
 
 
-                    <!-- Description -->
+                    <!-- Description field -->
 
                     <div class="mb-3">
 
@@ -469,7 +458,7 @@ $result = $conn->query($query);
                 </div>
 
 
-                <!-- Footer -->
+                <!-- Modal footer -->
 
                 <div class="modal-footer">
 
@@ -497,24 +486,21 @@ $result = $conn->query($query);
 
             </form>
 
-            <!-- FORM END -->
-
         </div>
 
     </div>
 
 </div>
 
-<!-- Bootstrap JS -->
+
+<!-- Bootstrap JavaScript -->
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
 </script>
 
 
-<!-- =========================================================
-     SEARCH
-========================================================= -->
+<!-- Category search -->
 
 <script>
 

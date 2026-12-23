@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -10,9 +11,7 @@ if (!isset($_SESSION["user_id"])) {
 require_once "../../config/database.php";
 
 
-/* =========================================================
-   GET PRODUCT ID
-========================================================= */
+// Get product ID
 
 $id = (int)($_GET["id"] ?? $_POST["product_id"] ?? 0);
 
@@ -22,9 +21,7 @@ if ($id <= 0) {
 }
 
 
-/* =========================================================
-   UPDATE PRODUCT
-========================================================= */
+// Update product
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -53,9 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $status = $_POST["status"] ?? "Active";
 
 
-    /* -----------------------------------------------------
-       VALIDATION
-    ----------------------------------------------------- */
+    // Validate product details
 
     if ($product_name === "") {
         header("Location: edit_product.php?id=$id&error=Product name is required");
@@ -68,9 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /* -----------------------------------------------------
-       CHECK SKU
-    ----------------------------------------------------- */
+    // Check SKU
 
     if ($sku !== "") {
 
@@ -100,9 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /* -----------------------------------------------------
-       CHECK BARCODE
-    ----------------------------------------------------- */
+    // Check barcode
 
     if ($barcode !== "") {
 
@@ -132,9 +123,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /* -----------------------------------------------------
-       GET CURRENT IMAGE
-    ----------------------------------------------------- */
+    // Get current image
 
     $stmt = $conn->prepare(
         "SELECT product_image
@@ -158,9 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $product_image = $old_image;
 
 
-    /* -----------------------------------------------------
-       NEW IMAGE
-    ----------------------------------------------------- */
+    // Upload new image
 
     if (
         isset($_FILES["product_image"]) &&
@@ -249,7 +236,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        /* Delete old image */
+        // Delete old image
 
         if (
             !empty($old_image) &&
@@ -261,9 +248,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    /* -----------------------------------------------------
-       UPDATE DATABASE
-    ----------------------------------------------------- */
+    // Save product changes
 
     $sql = "UPDATE products SET
 
@@ -329,9 +314,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-/* =========================================================
-   FETCH PRODUCT
-========================================================= */
+// Get product details
 
 $stmt = $conn->prepare(
     "SELECT *
@@ -358,9 +341,7 @@ if (!$product) {
 }
 
 
-/* =========================================================
-   FETCH CATEGORIES
-========================================================= */
+// Get categories
 
 $category_result = $conn->query(
     "SELECT category_id, category_name
@@ -370,9 +351,7 @@ $category_result = $conn->query(
 );
 
 
-/* =========================================================
-   FETCH SUPPLIERS
-========================================================= */
+// Get suppliers
 
 $supplier_result = $conn->query(
     "SELECT supplier_id, supplier_name
@@ -496,7 +475,7 @@ $error = $_GET["error"] ?? "";
                     value="<?php echo $product["product_id"]; ?>">
 
 
-                <!-- BASIC -->
+                <!-- Basic information -->
 
                 <h5 class="fw-bold">
 
@@ -575,7 +554,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- CLASSIFICATION -->
+                <!-- Classification -->
 
                 <h5 class="fw-bold mt-4">
 
@@ -717,7 +696,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- PRICING -->
+                <!-- Pricing -->
 
                 <h5 class="fw-bold mt-4">
 
@@ -769,7 +748,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- INVENTORY -->
+                <!-- Inventory -->
 
                 <h5 class="fw-bold mt-4">
 
@@ -834,7 +813,7 @@ $error = $_GET["error"] ?? "";
                 </div>
 
 
-                <!-- OTHER -->
+                <!-- Other information -->
 
                 <h5 class="fw-bold mt-4">
 

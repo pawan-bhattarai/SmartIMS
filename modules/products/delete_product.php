@@ -1,11 +1,10 @@
+
 <?php
 
 session_start();
 
 
-// =========================================================
-// CHECK LOGIN
-// =========================================================
+// Check user login
 
 if (!isset($_SESSION["user_id"])) {
 
@@ -15,16 +14,12 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 
-// =========================================================
-// DATABASE
-// =========================================================
+// Connect to database
 
 require_once "../../config/database.php";
 
 
-// =========================================================
-// GET PRODUCT ID
-// =========================================================
+// Get product ID
 
 $id = (int)($_GET["id"] ?? 0);
 
@@ -39,9 +34,7 @@ if ($id <= 0) {
 }
 
 
-// =========================================================
-// GET PRODUCT IMAGE
-// =========================================================
+// Get product image
 
 $stmt = $conn->prepare(
     "SELECT product_image
@@ -70,9 +63,7 @@ if (!$product) {
 }
 
 
-// =========================================================
-// CHECK WHETHER PRODUCT IS USED IN PURCHASE DETAILS
-// =========================================================
+// Check purchase records
 
 $stmt = $conn->prepare(
     "SELECT purchase_detail_id
@@ -100,9 +91,7 @@ if ($result->num_rows > 0) {
 $stmt->close();
 
 
-// =========================================================
-// CHECK WHETHER PRODUCT IS USED IN SALE DETAILS
-// =========================================================
+// Check sales records
 
 $stmt = $conn->prepare(
     "SELECT sale_detail_id
@@ -130,9 +119,7 @@ if ($result->num_rows > 0) {
 $stmt->close();
 
 
-// =========================================================
-// DELETE PRODUCT
-// =========================================================
+// Delete product
 
 $stmt = $conn->prepare(
     "DELETE FROM products
@@ -145,9 +132,7 @@ $stmt->bind_param("i", $id);
 if ($stmt->execute()) {
 
 
-    // -----------------------------------------------------
-    // DELETE PRODUCT IMAGE
-    // -----------------------------------------------------
+    // Delete product image
 
     if (!empty($product["product_image"])) {
 

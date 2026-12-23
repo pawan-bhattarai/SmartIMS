@@ -1,7 +1,9 @@
+
 <?php
 
 session_start();
 
+// Check user login
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
     exit();
@@ -9,7 +11,7 @@ if (!isset($_SESSION["user_id"])) {
 
 require_once "../../config/database.php";
 
-// Make sure category ID exists
+// Validate category ID
 if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
     header("Location: categories.php?error=Invalid category");
     exit();
@@ -17,9 +19,7 @@ if (!isset($_GET["id"]) || !is_numeric($_GET["id"])) {
 
 $category_id = (int) $_GET["id"];
 
-// =========================================================
-// UPDATE CATEGORY
-// =========================================================
+// Update category
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $check->close();
 
 
-    // Update category
+    // Save category changes
     $stmt = $conn->prepare(
         "UPDATE categories
          SET category_name = ?,
@@ -104,9 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 
-// =========================================================
-// GET CATEGORY DATA
-// =========================================================
+// Get category details
 
 $stmt = $conn->prepare(
     "SELECT *
@@ -237,7 +235,7 @@ $stmt->close();
                 method="POST">
 
 
-                <!-- Category Name -->
+                <!-- Category name -->
 
                 <div class="mb-3">
 
@@ -257,7 +255,7 @@ $stmt->close();
                 </div>
 
 
-                <!-- Description -->
+                <!-- Category description -->
 
                 <div class="mb-3">
 
@@ -275,7 +273,7 @@ $stmt->close();
                 </div>
 
 
-                <!-- Status -->
+                <!-- Category status -->
 
                 <div class="mb-4">
 
@@ -318,7 +316,7 @@ $stmt->close();
                 </div>
 
 
-                <!-- Buttons -->
+                <!-- Form buttons -->
 
                 <div class="d-flex gap-2">
 

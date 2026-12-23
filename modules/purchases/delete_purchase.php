@@ -1,11 +1,10 @@
+
 <?php
 
 session_start();
 
 
-// =========================================================
-// CHECK LOGIN
-// =========================================================
+// Check user login
 
 if (!isset($_SESSION["user_id"])) {
 
@@ -18,9 +17,7 @@ if (!isset($_SESSION["user_id"])) {
 require_once "../../config/database.php";
 
 
-// =========================================================
-// GET PURCHASE ID
-// =========================================================
+// Get purchase ID
 
 $purchase_id =
     (int)($_GET["id"] ?? 0);
@@ -36,9 +33,7 @@ if ($purchase_id <= 0) {
 }
 
 
-// =========================================================
-// START TRANSACTION
-// =========================================================
+// Start transaction
 
 $conn->begin_transaction();
 
@@ -46,9 +41,7 @@ $conn->begin_transaction();
 try {
 
 
-    // -----------------------------------------------------
-    // GET PURCHASE DETAILS
-    // -----------------------------------------------------
+    // Get purchase details
 
     $detail_stmt = $conn->prepare("
         SELECT
@@ -87,14 +80,11 @@ try {
     $detail_stmt->close();
 
 
-    // -----------------------------------------------------
-    // CHECK PURCHASE EXISTS
-    // -----------------------------------------------------
+    // Check if purchase exists
 
     if (empty($items)) {
 
-        // It may still be a valid purchase with
-        // no details, so check parent record.
+        // Check parent purchase record
 
         $check_stmt = $conn->prepare("
             SELECT purchase_id
@@ -132,9 +122,7 @@ try {
     }
 
 
-    // -----------------------------------------------------
-    // DECREASE STOCK
-    // -----------------------------------------------------
+    // Decrease product stock
 
     $stock_stmt = $conn->prepare("
         UPDATE products
@@ -187,17 +175,9 @@ try {
     $stock_stmt->close();
 
 
-    // -----------------------------------------------------
-    // DELETE PURCHASE
-    // -----------------------------------------------------
-    //
-    // purchase_details has:
-    //
-    // ON DELETE CASCADE
-    //
-    // Therefore deleting the purchase automatically
-    // deletes its details.
-    // -----------------------------------------------------
+    // Delete purchase and its details
+    // Purchase details are deleted automatically
+    // because of ON DELETE CASCADE
 
     $delete_stmt = $conn->prepare("
         DELETE FROM purchases
@@ -234,9 +214,7 @@ try {
     $delete_stmt->close();
 
 
-    // -----------------------------------------------------
-    // COMMIT
-    // -----------------------------------------------------
+    // Commit transaction
 
     $conn->commit();
 
@@ -251,9 +229,7 @@ try {
 } catch (Exception $e) {
 
 
-    // -----------------------------------------------------
-    // ROLLBACK
-    // -----------------------------------------------------
+    // Rollback transaction
 
     $conn->rollback();
 

@@ -1,15 +1,13 @@
-<!-- =========================================================
-     SmartIMS Top Navbar
-========================================================= -->
+<!-- SmartIMS Top Navbar -->
 
 <nav class="top-navbar">
 
-    <!-- Sidebar Toggle -->
+    <!-- Sidebar button -->
     <button class="sidebar-toggle">
         <i class="fa-solid fa-bars"></i>
     </button>
 
-    <!-- Search Box -->
+    <!-- Search box -->
     <div class="search-box">
 
         <i class="fa-solid fa-magnifying-glass"></i>
@@ -21,10 +19,10 @@
 
     </div>
 
-    <!-- Right Side -->
+    <!-- Navbar right section -->
     <div class="navbar-right">
 
-        <!-- Notification -->
+        <!-- Notifications -->
         <button class="notification-btn">
 
             <i class="fa-regular fa-bell"></i>
@@ -35,7 +33,7 @@
 
         </button>
 
-        <!-- Date & Time -->
+        <!-- Date and time -->
         <div class="text-center">
 
             <strong>
@@ -50,7 +48,7 @@
 
         </div>
 
-        <!-- User Profile -->
+        <!-- User profile -->
         <div class="profile">
 
             <div class="profile-avatar">

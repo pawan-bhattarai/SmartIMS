@@ -1,20 +1,17 @@
 <?php
 
-// ===============================================
-// SMART IMS
-// Logout Page
-// ===============================================
+// SmartIMS Logout
 
-// Start the session
+// Start session
 session_start();
 
-// Remove all session data
+// Clear session data
 session_destroy();
 
-// Redirect the user back to the login page
+// Go to login page
 header("Location: login.php");
 
-// Stop further execution
+// Stop execution
 exit();
 
 ?>

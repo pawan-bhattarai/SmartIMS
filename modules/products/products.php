@@ -1,10 +1,9 @@
+
 <?php
 
 session_start();
 
-// =========================================================
-// CHECK LOGIN
-// =========================================================
+// Check user login
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../auth/login.php");
@@ -12,17 +11,12 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 
-// =========================================================
-// DATABASE CONNECTION
-// =========================================================
+// Connect to database
 
 require_once "../../config/database.php";
 
 
-// =========================================================
-// FETCH PRODUCTS
-// JOIN CATEGORIES AND SUPPLIERS
-// =========================================================
+// Get products with categories and suppliers
 
 $sql = "SELECT
             p.product_id,
@@ -74,36 +68,28 @@ $result = $conn->query($sql);
     <title>SmartIMS | Products</title>
 
 
-    <!-- =====================================================
-         BOOTSTRAP
-    ====================================================== -->
+    <!-- Bootstrap CSS -->
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
 
-    <!-- =====================================================
-         FONT AWESOME
-    ====================================================== -->
+    <!-- Font Awesome -->
 
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 
-    <!-- =====================================================
-         MAIN CSS
-    ====================================================== -->
+    <!-- Main CSS -->
 
     <link
         rel="stylesheet"
         href="../../assets/css/style.css">
 
 
-    <!-- =====================================================
-         DASHBOARD CSS
-    ====================================================== -->
+    <!-- Dashboard CSS -->
 
     <link
         rel="stylesheet"
@@ -115,37 +101,27 @@ $result = $conn->query($sql);
 <body>
 
 
-<!-- =========================================================
-     SIDEBAR
-========================================================= -->
+<!-- Sidebar -->
 
 <?php require_once "../../includes/slidebar.php"; ?>
 
 
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
+<!-- Main content -->
 
 <div class="main-content">
 
 
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
+    <!-- Navbar -->
 
     <?php require_once "../../includes/navbar.php"; ?>
 
 
-    <!-- =====================================================
-         PAGE CONTENT
-    ====================================================== -->
+    <!-- Page content -->
 
     <main class="page-content">
 
 
-        <!-- =================================================
-             PAGE HEADER
-        ================================================== -->
+        <!-- Page header -->
 
         <div class="d-flex justify-content-between align-items-center mb-4">
 
@@ -170,7 +146,7 @@ $result = $conn->query($sql);
             </div>
 
 
-            <!-- ADD PRODUCT -->
+            <!-- Add product button -->
 
             <a
                 href="add_product.php"
@@ -186,9 +162,7 @@ $result = $conn->query($sql);
 
 
 
-        <!-- =================================================
-             SUCCESS MESSAGE
-        ================================================== -->
+        <!-- Success message -->
 
         <?php if (isset($_GET["success"])): ?>
 
@@ -212,9 +186,7 @@ $result = $conn->query($sql);
 
 
 
-        <!-- =================================================
-             ERROR MESSAGE
-        ================================================== -->
+        <!-- Error message -->
 
         <?php if (isset($_GET["error"])): ?>
 
@@ -238,9 +210,7 @@ $result = $conn->query($sql);
 
 
 
-        <!-- =================================================
-             PRODUCT TABLE
-        ================================================== -->
+        <!-- Product table -->
 
         <div class="dashboard-panel">
 
@@ -251,7 +221,7 @@ $result = $conn->query($sql);
                 <table class="table table-hover align-middle">
 
 
-                    <!-- TABLE HEADER -->
+                    <!-- Table header -->
 
                     <thead>
 
@@ -282,7 +252,7 @@ $result = $conn->query($sql);
                     </thead>
 
 
-                    <!-- TABLE BODY -->
+                    <!-- Table body -->
 
                     <tbody>
 
@@ -299,7 +269,7 @@ $result = $conn->query($sql);
                             <tr>
 
 
-                                <!-- NUMBER -->
+                                <!-- Row number -->
 
                                 <td>
 
@@ -309,14 +279,14 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- PRODUCT -->
+                                <!-- Product details -->
 
                                 <td>
 
                                     <div class="d-flex align-items-center">
 
 
-                                        <!-- Product Image -->
+                                        <!-- Product image -->
 
                                         <?php if (
                                             !empty($product["product_image"])
@@ -384,7 +354,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- CATEGORY -->
+                                <!-- Category -->
 
                                 <td>
 
@@ -402,7 +372,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- SUPPLIER -->
+                                <!-- Supplier -->
 
                                 <td>
 
@@ -416,7 +386,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- PURCHASE PRICE -->
+                                <!-- Purchase price -->
 
                                 <td>
 
@@ -432,7 +402,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- SELLING PRICE -->
+                                <!-- Selling price -->
 
                                 <td>
 
@@ -452,7 +422,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- STOCK -->
+                                <!-- Stock -->
 
                                 <td>
 
@@ -514,7 +484,7 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- STATUS -->
+                                <!-- Status -->
 
                                 <td>
 
@@ -546,12 +516,12 @@ $result = $conn->query($sql);
 
 
 
-                                <!-- ACTIONS -->
+                                <!-- Actions -->
 
                                 <td class="text-center">
 
 
-                                    <!-- EDIT -->
+                                    <!-- Edit product -->
 
                                     <a
                                         href="edit_product.php?id=<?php echo $product['product_id']; ?>"
@@ -566,7 +536,7 @@ $result = $conn->query($sql);
 
 
 
-                                    <!-- DELETE -->
+                                    <!-- Delete product -->
 
                                     <a
                                         href="delete_product.php?id=<?php echo $product['product_id']; ?>"
@@ -593,7 +563,7 @@ $result = $conn->query($sql);
                     <?php else: ?>
 
 
-                        <!-- NO PRODUCTS -->
+                        <!-- Empty product list -->
 
                         <tr>
 
@@ -647,9 +617,7 @@ $result = $conn->query($sql);
 
 
 
-<!-- =========================================================
-     BOOTSTRAP JS
-========================================================= -->
+<!-- Bootstrap JS -->
 
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">

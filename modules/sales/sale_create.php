@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -12,15 +13,11 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = $_SESSION["user_id"];
 
-// ----------------------------------------------------
 // Generate invoice number
-// ----------------------------------------------------
 
 $invoice_number = "INV-" . date("Ymd-His");
 
-// ----------------------------------------------------
-// Get active products with available stock
-// ----------------------------------------------------
+// Get active products with stock
 
 $productQuery = "
     SELECT
@@ -41,9 +38,7 @@ $productQuery = "
 $productResult = $conn->query($productQuery);
 
 
-// ----------------------------------------------------
 // Process sale
-// ----------------------------------------------------
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -56,9 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $cart = json_decode($_POST["cart_data"] ?? "[]", true);
 
 
-    // ------------------------------------------------
-    // Basic validation
-    // ------------------------------------------------
+    // Validate cart
 
     if (empty($cart) || !is_array($cart)) {
 
@@ -77,9 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // ------------------------------------------------
     // Validate payment method
-    // ------------------------------------------------
 
     $allowedPayments = [
         "Cash",
@@ -94,9 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
 
-    // ------------------------------------------------
-    // Start database transaction
-    // ------------------------------------------------
+    // Start transaction
 
     $conn->begin_transaction();
 
@@ -107,9 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $validatedProducts = [];
 
 
-        // --------------------------------------------
-        // Validate each cart item
-        // --------------------------------------------
+        // Validate cart products
 
         foreach ($cart as $item) {
 
@@ -122,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
 
-            // Lock product row while processing sale
+            // Lock product while processing sale
             $stmt = $conn->prepare("
                 SELECT
                     product_id,
@@ -151,9 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
 
-            // ----------------------------------------
-            // Stock validation
-            // ----------------------------------------
+            // Check available stock
 
             if ($quantity > $product["stock_quantity"]) {
 
@@ -183,9 +168,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        // ------------------------------------------------
         // Calculate total
-        // ------------------------------------------------
 
         $grand_total = $subtotal - $discount + $vat;
 
@@ -195,9 +178,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
 
-        // ------------------------------------------------
-        // Insert sale
-        // ------------------------------------------------
+        // Save sale
 
         $saleStmt = $conn->prepare("
             INSERT INTO sales
@@ -232,9 +213,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $saleStmt->close();
 
 
-        // ------------------------------------------------
-        // Insert sale details
-        // ------------------------------------------------
+        // Save sale details
 
         $detailStmt = $conn->prepare("
             INSERT INTO sale_details
@@ -249,7 +228,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ");
 
 
-        // Stock update statement
+        // Prepare stock update
+
         $stockStmt = $conn->prepare("
             UPDATE products
             SET stock_quantity = stock_quantity - ?
@@ -271,9 +251,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $detailStmt->execute();
 
 
-            // --------------------------------------------
-            // Decrease stock
-            // --------------------------------------------
+            // Reduce stock
 
             $stockStmt->bind_param(
                 "ii",
@@ -289,16 +267,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stockStmt->close();
 
 
-        // ------------------------------------------------
-        // Commit transaction
-        // ------------------------------------------------
+        // Save transaction
 
         $conn->commit();
 
 
-        // ------------------------------------------------
         // Redirect to invoice
-        // ------------------------------------------------
 
         header(
             "Location: sale_view.php?id=" .
@@ -311,9 +285,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } catch (Exception $e) {
 
-        // ----------------------------------------------
-        // Rollback if anything fails
-        // ----------------------------------------------
+        // Undo changes if an error occurs
 
         $conn->rollback();
 
@@ -382,14 +354,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php require_once "../../includes/slidebar.php"; ?>
 
 
-    <!-- =========================================
-         MAIN CONTENT
-    ========================================== -->
+    <!-- Main content -->
 
     <main class="main-content">
 
 
-        <!-- PAGE HEADER -->
+        <!-- Page header -->
 
         <div class="sales-create-header">
 
@@ -436,7 +406,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
 
-        <!-- ERROR MESSAGE -->
+        <!-- Error message -->
 
         <?php if (isset($_GET["error"])): ?>
 
@@ -451,9 +421,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <?php endif; ?>
 
 
-        <!-- =========================================
-             SALE FORM
-        ========================================== -->
+        <!-- Sale form -->
 
         <form
             method="POST"
@@ -464,14 +432,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="row g-4">
 
 
-                <!-- =====================================
-                     LEFT SIDE
-                ====================================== -->
+                <!-- Left side -->
 
                 <div class="col-xl-8">
 
 
-                    <!-- CUSTOMER CARD -->
+                    <!-- Customer information -->
 
                     <div class="sales-create-card mb-4">
 
@@ -504,7 +470,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
 
 
-                    <!-- PRODUCT CARD -->
+                    <!-- Product selection -->
 
                     <div class="sales-create-card">
 
@@ -541,7 +507,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- PRODUCT SEARCH -->
+                        <!-- Product search -->
 
                         <div class="product-search-box mb-3">
 
@@ -555,7 +521,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- PRODUCT LIST -->
+                        <!-- Available products -->
 
                         <div
                             class="available-products"
@@ -713,9 +679,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
 
 
-                    <!-- =====================================
-                         CART
-                    ====================================== -->
+                    <!-- Shopping cart -->
 
                     <div
                         class="sales-create-card mt-4"
@@ -822,9 +786,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
 
 
-                <!-- =====================================
-                     RIGHT SIDE
-                ====================================== -->
+                <!-- Right side -->
 
                 <div class="col-xl-4">
 
@@ -855,7 +817,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- SUBTOTAL -->
+                        <!-- Subtotal -->
 
                         <div class="summary-row">
 
@@ -870,7 +832,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- DISCOUNT -->
+                        <!-- Discount -->
 
                         <div class="summary-input-row">
 
@@ -929,7 +891,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         <div class="summary-divider"></div>
 
 
-                        <!-- GRAND TOTAL -->
+                        <!-- Grand total -->
 
                         <div class="grand-total-row">
 
@@ -944,7 +906,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- PAYMENT -->
+                        <!-- Payment method -->
 
                         <div class="payment-section">
 
@@ -984,7 +946,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         </div>
 
 
-                        <!-- HIDDEN CART -->
+                        <!-- Cart data -->
 
                         <input
                             type="hidden"
@@ -992,7 +954,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             id="cartData">
 
 
-                        <!-- COMPLETE SALE -->
+                        <!-- Complete sale -->
 
                         <button
                             type="submit"
@@ -1035,16 +997,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <script>
 
-/* =====================================================
-   CART
-===================================================== */
+// Cart
 
 let cart = [];
 
 
-/* =====================================================
-   ADD PRODUCT
-===================================================== */
+// Add product
 
 function addToCart(
     productId,
@@ -1098,9 +1056,7 @@ function addToCart(
 }
 
 
-/* =====================================================
-   CHANGE QUANTITY
-===================================================== */
+// Change quantity
 
 function changeQuantity(
     productId,
@@ -1152,9 +1108,7 @@ function changeQuantity(
 }
 
 
-/* =====================================================
-   REMOVE PRODUCT
-===================================================== */
+// Remove product
 
 function removeFromCart(productId) {
 
@@ -1167,9 +1121,7 @@ function removeFromCart(productId) {
 }
 
 
-/* =====================================================
-   RENDER CART
-===================================================== */
+// Display cart
 
 function renderCart() {
 
@@ -1328,9 +1280,7 @@ function renderCart() {
 }
 
 
-/* =====================================================
-   UPDATE SUMMARY
-===================================================== */
+// Update order summary
 
 function updateSummary() {
 
@@ -1380,9 +1330,7 @@ function updateSummary() {
 }
 
 
-/* =====================================================
-   UPDATE HIDDEN CART DATA
-===================================================== */
+// Update hidden cart data
 
 function updateCartData() {
 
@@ -1409,9 +1357,7 @@ function updateCartData() {
 }
 
 
-/* =====================================================
-   SEARCH PRODUCTS
-===================================================== */
+// Search products
 
 document
     .getElementById("productSearch")
@@ -1460,9 +1406,7 @@ document
     );
 
 
-/* =====================================================
-   DISCOUNT / VAT EVENTS
-===================================================== */
+// Update total when discount or VAT changes
 
 document
     .getElementById("discount")
@@ -1480,9 +1424,7 @@ document
     );
 
 
-/* =====================================================
-   FORM SUBMISSION
-===================================================== */
+// Validate form submission
 
 document
     .getElementById("saleForm")
@@ -1509,9 +1451,7 @@ document
     );
 
 
-/* =====================================================
-   HTML ESCAPE
-===================================================== */
+// Escape HTML
 
 function escapeHtml(text) {
 
@@ -1525,7 +1465,7 @@ function escapeHtml(text) {
 }
 
 
-/* Initial render */
+// Display cart on page load
 
 renderCart();
 

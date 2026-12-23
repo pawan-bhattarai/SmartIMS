@@ -1,18 +1,16 @@
-/* 
-   SMART IMS
-   Login JavaScript
-*/
 
-// Get the checkbox
+/* SmartIMS Login JavaScript */
+
+// Get show password checkbox
 const showPassword = document.getElementById("showPassword");
 
-// Get the password field
+// Get password input field
 const password = document.getElementById("password");
 
-// Check if the checkbox exists
+// Check if checkbox exists
 if (showPassword) {
 
-    // When checkbox is clicked
+    // Add checkbox change event
     showPassword.addEventListener("change", function () {
 
         // Show password

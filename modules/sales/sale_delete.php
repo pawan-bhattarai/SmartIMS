@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -21,11 +22,7 @@ $conn->begin_transaction();
 
 try {
 
-    /*
-    |--------------------------------------------------------------------------
-    | Check Sale
-    |--------------------------------------------------------------------------
-    */
+    // Check sale
 
     $saleStmt = $conn->prepare("
         SELECT sale_id
@@ -46,11 +43,7 @@ try {
     $saleStmt->close();
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Get Sold Products
-    |--------------------------------------------------------------------------
-    */
+    // Get sold products
 
     $detailStmt = $conn->prepare("
         SELECT
@@ -66,11 +59,7 @@ try {
     $details = $detailStmt->get_result();
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Restore Stock
-    |--------------------------------------------------------------------------
-    */
+    // Restore stock
 
     $stockStmt = $conn->prepare("
         UPDATE products
@@ -98,11 +87,7 @@ try {
     $stockStmt->close();
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Delete Sale Details
-    |--------------------------------------------------------------------------
-    */
+    // Delete sale details
 
     $deleteDetails = $conn->prepare("
         DELETE FROM sale_details
@@ -119,11 +104,7 @@ try {
     $deleteDetails->close();
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Delete Sale
-    |--------------------------------------------------------------------------
-    */
+    // Delete sale
 
     $deleteSale = $conn->prepare("
         DELETE FROM sales
@@ -140,11 +121,7 @@ try {
     $deleteSale->close();
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Commit
-    |--------------------------------------------------------------------------
-    */
+    // Commit transaction
 
     $conn->commit();
 
@@ -157,6 +134,8 @@ try {
 
 
 } catch (Exception $e) {
+
+    // Rollback if an error occurs
 
     $conn->rollback();
 
